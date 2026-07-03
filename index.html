@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Minmax | Late Night Vibes</title>
+    <meta
+      name="description"
+      content="A chill, minimal, late-night guns.lol style profile for Minmax."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <div class="rain" aria-hidden="true"></div>
+    <div class="backdrop" aria-hidden="true"></div>
+
+    <main class="page-shell">
+      <aside class="status-pill glass is-loading" id="discordStatus" title="Discord status">
+        <span class="status-dot" id="discordStatusDot"></span>
+        <span id="discordStatusText">Discord</span>
+      </aside>
+
+      <aside class="clock-card glass" aria-label="Current time">
+        <strong id="clockTime">--:--</strong>
+        <span id="clockDate">Loading...</span>
+      </aside>
+
+      <section class="hero" aria-labelledby="profile-title">
+        <div class="avatar-wrap">
+          <img src="assets/minmax-avatar.jpg" alt="Minmax avatar" class="avatar" />
+        </div>
+        <h1 id="profile-title">Minmax</h1>
+        <p class="role-line">Developer <span></span> Gamer <span></span> AI Explorer</p>
+        <p class="tagline">"Building cool things one night at a time."</p>
+      </section>
+
+      <section class="glass split-card about-section" aria-labelledby="about-title">
+        <article class="about-copy">
+          <h2 id="about-title">
+            <i data-lucide="sparkles"></i>
+            About Me
+          </h2>
+          <p>Xin chào 👋</p>
+          <p>Mình là <strong>Minmax</strong>.</p>
+          <p>Mình thích:</p>
+          <ul>
+            <li>Minecraft Development</li>
+            <li>GTA RP</li>
+            <li>AI</li>
+            <li>Thiết kế</li>
+            <li>Công nghệ</li>
+          </ul>
+          <p>
+            Đôi khi mình code. Đôi khi mình chơi game. Đa số mình chỉ ngồi nghe
+            nhạc và tạo ra thứ gì đó thú vị.
+          </p>
+        </article>
+
+        <article class="terminal" aria-label="Terminal introduction">
+          <div class="terminal-top">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <pre id="terminalText"></pre>
+        </article>
+      </section>
+
+      <section class="glass stats-grid" aria-label="Stats">
+        <article>
+          <i data-lucide="coffee"></i>
+          <span>Coffee</span>
+          <strong>∞</strong>
+        </article>
+        <article>
+          <i data-lucide="gamepad-2"></i>
+          <span>Minecraft</span>
+          <strong>5000+</strong>
+        </article>
+        <article>
+          <i data-lucide="code-2"></i>
+          <span>Coding</span>
+          <strong>Everyday</strong>
+        </article>
+        <article>
+          <i data-lucide="moon"></i>
+          <span>Online</span>
+          <strong>Night</strong>
+        </article>
+      </section>
+
+      <section class="glass links-panel" aria-labelledby="links-title">
+        <h2 id="links-title">
+          <i data-lucide="link-2"></i>
+          Connect With Me
+        </h2>
+        <div class="links-grid">
+          <a
+            class="link-button discord"
+            href="https://discord.gg/uAC2yvVP9"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Discord"
+          >
+            <i data-lucide="message-circle"></i>
+            <span>Discord</span>
+          </a>
+          <a
+            class="link-button youtube"
+            href="https://www.youtube.com/watch?v=2jNA_UYjWUA"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube"
+          >
+            <i data-lucide="play"></i>
+            <span>YouTube</span>
+          </a>
+          <a
+            class="link-button tiktok"
+            href="https://www.tiktok.com/@andinh_min"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="TikTok"
+          >
+            <i data-lucide="music-2"></i>
+            <span>TikTok</span>
+          </a>
+          <a class="link-button github" href="#" aria-label="GitHub">
+            <i data-lucide="code-2"></i>
+            <span>GitHub</span>
+          </a>
+          <a
+            class="link-button steam"
+            href="https://steamcommunity.com/profiles/76561199346940687/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Steam"
+          >
+            <i data-lucide="disc-3"></i>
+            <span>Steam</span>
+          </a>
+          <a class="link-button spotify" href="#" aria-label="Spotify">
+            <i data-lucide="headphones"></i>
+            <span>Spotify</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="glass player" aria-label="Music player">
+        <div class="track-art">
+          <img src="assets/late-night-city.png" alt="Rainy night city" />
+        </div>
+        <div class="track-meta">
+          <span class="eyebrow">
+            <i data-lucide="music"></i>
+            Now Playing
+          </span>
+          <h2>Late Night Music</h2>
+          <p>MP3 / Rain mood</p>
+          <div class="progress" aria-label="Music progress">
+            <span id="musicProgress"></span>
+          </div>
+          <div class="track-time">
+            <span id="currentTime">00:00</span>
+            <span id="durationTime">00:00</span>
+          </div>
+        </div>
+        <div class="player-controls">
+          <button type="button" class="mute-toggle" id="muteToggle" aria-label="Mute music">
+            <i data-lucide="volume-2"></i>
+          </button>
+          <button type="button" class="play-toggle" id="playToggle" aria-label="Pause MP3 music">
+            <i data-lucide="pause"></i>
+          </button>
+          <label class="volume-control" for="volumeControl">
+            <i data-lucide="volume-1"></i>
+            <input id="volumeControl" type="range" min="0" max="100" value="55" aria-label="Music volume" />
+          </label>
+        </div>
+        <audio id="musicAudio" src="assets/late-night-music-web.mp3" preload="auto" autoplay loop></audio>
+        <p class="music-note" id="musicNote">
+          Music auto starts when your browser allows it. Use the center button for on/off.
+        </p>
+      </section>
+
+      <section class="glass quote-card" aria-label="Quote">
+        <i data-lucide="quote"></i>
+        <p>Everything starts from one small idea.</p>
+        <i data-lucide="quote"></i>
+      </section>
+
+      <footer class="footer">
+        <span>Made with ❤️ by Minmax</span>
+        <span>© 2026 Minmax. All rights reserved.</span>
+      </footer>
+    </main>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
